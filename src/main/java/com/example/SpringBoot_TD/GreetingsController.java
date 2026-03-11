@@ -10,12 +10,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 @RestController
 public class GreetingsController {
 
-    private static final String template = "Hello, %s!";
+    private static final String template = "Hello, %s !";
     private final AtomicLong counter = new AtomicLong();
 
     @GetMapping("/greeting")
-    public Greetings greeting(@RequestParam(defaultValue =  "World")) {
-        return new String();
+    public Greetings greetings(@RequestParam(defaultValue =  "World") String name) {
+        return new Greetings(counter.incrementAndGet(), template.formatted(name));
     }
     
     
